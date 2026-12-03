@@ -4,4 +4,5 @@ export const limits = {
   aiMessagesPer24h: 100,
   maxUserMessageChars: 3000,
   historyMessagesSent: 24,
+  reportsPer24h: 3,
 };

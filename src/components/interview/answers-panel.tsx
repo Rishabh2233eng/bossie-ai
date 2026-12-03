@@ -77,7 +77,7 @@ export function AnswersPanel({ ideaId, answers, completed }: { ideaId: string; a
       {error && <p role="alert" className="rounded-lg bg-red-50 p-2 text-sm text-red-700">{error}</p>}
       {completed ? (
         <p className="rounded-lg bg-green-50 p-3 text-sm text-green-800">
-          Interview marked complete. The business analysis report is built in the next module. You can still keep chatting or edit answers.
+          Interview marked complete. Open the Analysis page from the menu to generate your report. You can still keep chatting or edit answers.
         </p>
       ) : (
         <Button variant="accent" className="w-full" disabled={pending || count < MIN_FOR_REPORT} onClick={finish}>

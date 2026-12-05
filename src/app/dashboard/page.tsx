@@ -248,7 +248,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
         <Card>
           <CardHeader><CardTitle>Business documents</CardTitle></CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            You have no generated documents yet. Your business plan, pitch deck and branding files will appear here once those tools launch.
+            Your generated business plans, pitch decks and brand files are saved in the <Link href="/dashboard/documents" className="text-accent hover:underline">Documents library</Link>.
           </CardContent>
         </Card>
       </div>

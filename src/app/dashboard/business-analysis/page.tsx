@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import type { SearchParams } from "@/types";
 
 export const metadata: Metadata = { title: "Business analysis" };
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;

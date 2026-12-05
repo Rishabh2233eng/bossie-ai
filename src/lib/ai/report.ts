@@ -49,9 +49,12 @@ export const SECTIONS = [
 ] as const;
 
 export const BATCHES: { id: number; keys: string[] }[] = [
-  { id: 1, keys: ["business_opportunity", "customer_problem", "target_customers", "market_analysis", "competitor_analysis", "usp"] },
-  { id: 2, keys: ["business_model", "revenue_streams", "pricing", "marketing", "operations", "startup_costs"] },
-  { id: 3, keys: ["financial_projections", "swot", "risk_assessment", "feasibility", "next_steps", "executive_summary"] },
+  { id: 1, keys: ["business_opportunity", "customer_problem", "target_customers"] },
+  { id: 2, keys: ["market_analysis", "competitor_analysis", "usp"] },
+  { id: 3, keys: ["business_model", "revenue_streams", "pricing"] },
+  { id: 4, keys: ["marketing", "operations", "startup_costs"] },
+  { id: 5, keys: ["financial_projections", "swot", "risk_assessment"] },
+  { id: 6, keys: ["feasibility", "next_steps", "executive_summary"] },
 ];
 
 const textish = z.union([z.string(), z.array(z.string())]);
@@ -109,7 +112,7 @@ export function normalizeBatch(raw: unknown, keys: string[]) {
     .filter((c) => c.name)
     .slice(0, 8);
   const r = (parsed.data.feasibility_rating ?? "").toLowerCase();
-  const feasibility_rating = r === "low" || r === "medium" || r === "high" ? r : null;
+  const feasibility_rating: "low" | "medium" | "high" | null = r === "low" || r === "medium" || r === "high" ? r : null;
   return { sections, competitors, feasibility_rating };
 }
 

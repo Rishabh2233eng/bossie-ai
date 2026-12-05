@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth/guards";
-import { getProvider, AiNotConfiguredError } from "@/lib/ai/provider";
+import { getProvider, AiNotConfiguredError, AiRequestError } from "@/lib/ai/provider";
 import { extractJson } from "@/lib/ai/json";
 import { answeredCount, MIN_FOR_REPORT, type Answers } from "@/lib/ai/interview";
 import { BATCHES, buildReportPrompt, normalizeBatch, type Report, type Section, type Competitor } from "@/lib/ai/report";
@@ -10,6 +10,7 @@ import { countRecentUsage, logUsage } from "@/lib/ai/usage";
 import { limits } from "@/config/limits";
 
 type Result = { error?: string };
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export async function generateReportAction(ideaId: string): Promise<Result> {
   const { supabase, user, profile } = await requireUser();
@@ -48,14 +49,15 @@ export async function generateReportAction(ideaId: string): Promise<Result> {
   let competitors: Competitor[] = [];
   let rating: Report["feasibility_rating"] = null;
   let model = "";
+  let rateLimited = false;
 
   for (const batch of BATCHES) {
     let done = false;
-    for (let attempt = 0; attempt < 2 && !done; attempt++) {
+    for (let attempt = 0; attempt < 5 && !done; attempt++) {
       try {
         const res = await provider.chat(
           buildReportPrompt({ idea, profile, answers, keys: batch.keys, prior: sections }),
-          { temperature: 0.3, maxTokens: 3500 }
+          { temperature: 0.3, maxTokens: 2500 }
         );
         model = res.model;
         await logUsage(supabase, {
@@ -65,13 +67,23 @@ export async function generateReportAction(ideaId: string): Promise<Result> {
         const out = normalizeBatch(extractJson(res.text), batch.keys);
         Object.assign(sections, out.sections);
         if (out.competitors.length) competitors = out.competitors;
-        if (out.feasibility_rating) rating = out.feasibility_rating;
+        if (out.feasibility_rating) rating = out.feasibility_rating as Report["feasibility_rating"];
         done = true;
       } catch (e) {
         console.error("Report batch " + batch.id + " attempt " + (attempt + 1) + " failed:", e);
+        const limited = e instanceof AiRequestError && e.status === 429;
+        if (limited) rateLimited = true;
+        if (attempt < 4) await sleep(Math.min(limited ? ((e as AiRequestError).retryAfterMs ?? 20000) + 1500 : 1000, 65000));
       }
     }
-    if (!done) return { error: "The AI could not complete the report (part " + batch.id + " of " + BATCHES.length + "). Nothing was saved. Please try again." };
+    if (!done) {
+      return {
+        error: rateLimited
+          ? "The AI provider's rate limit was reached. Nothing was saved. Wait a minute and try again, or use a model or plan with higher limits."
+          : "The AI could not complete the report (part " + batch.id + " of " + BATCHES.length + "). Nothing was saved. Please try again.",
+      };
+    }
+    await sleep(3000);
   }
 
   const preliminary = iv?.status !== "completed";

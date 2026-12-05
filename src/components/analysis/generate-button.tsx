@@ -24,7 +24,7 @@ export function GenerateButton({
   return (
     <div className="space-y-2">
       <Button variant="accent" disabled={pending || !ready || !aiReady} onClick={go}>
-        {pending ? "Analysing… this can take up to a minute" : hasReport ? "Generate a new version" : "Generate business analysis"}
+        {pending ? "Analysing… this can take 3 to 4 minutes. Keep this page open." : hasReport ? "Generate a new version" : "Generate business analysis"}
       </Button>
       {!ready && <p className="text-sm text-muted-foreground">Cover {needed} more interview topic(s) first.</p>}
       {!aiReady && <p className="text-sm text-amber-800">AI is not configured. Check the LLM_ settings in .env.local.</p>}

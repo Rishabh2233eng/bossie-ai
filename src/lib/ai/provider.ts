@@ -6,7 +6,10 @@ export interface LLMProvider {
 }
 
 export class AiNotConfiguredError extends Error {}
-export class AiRequestError extends Error {}
+export class AiRequestError extends Error {
+  status?: number;
+  retryAfterMs?: number;
+}
 
 export function aiConfigured() {
   return Boolean(process.env.LLM_BASE_URL && process.env.LLM_API_KEY && process.env.LLM_MODEL);
@@ -32,7 +35,11 @@ export function getProvider(): LLMProvider {
       });
       if (!res.ok) {
         const t = await res.text().catch(() => "");
-        throw new AiRequestError("Provider error " + res.status + ": " + t.slice(0, 300));
+        const err = new AiRequestError("Provider error " + res.status + ": " + t.slice(0, 300));
+        err.status = res.status;
+        const m = /try again in (?:(\d+)m)?([\d.]+)s/i.exec(t);
+        if (m) err.retryAfterMs = Math.ceil((Number(m[1] ?? 0) * 60 + Number(m[2])) * 1000);
+        throw err;
       }
       const data = await res.json();
       const text = data?.choices?.[0]?.message?.content;

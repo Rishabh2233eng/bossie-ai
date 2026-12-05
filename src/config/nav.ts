@@ -5,6 +5,7 @@ export const dashboardNav = [
   { href: "/dashboard/business-analysis", label: "Analysis" },
   { href: "/dashboard/business-plan", label: "Business plan" },
   { href: "/dashboard/branding", label: "Branding" },
+  { href: "/dashboard/marketing", label: "Marketing" },
   { href: "/dashboard/pitch-deck", label: "Pitch deck" },
   { href: "/dashboard/financial-planning", label: "Financials" },
   { href: "/dashboard/action-plan", label: "Action plan" },

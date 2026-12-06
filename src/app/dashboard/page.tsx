@@ -242,7 +242,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
         <Card>
           <CardHeader><CardTitle>Funding opportunities</CardTitle></CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Funding discovery is not available yet. When it launches, listings will come only from official sources and admin-verified records.
+            Browse verified Indian funding listings on the <Link href="/dashboard/funding" className="text-accent hover:underline">Funding page</Link>. Listings come only from admin-verified official sources.
           </CardContent>
         </Card>
         <Card>

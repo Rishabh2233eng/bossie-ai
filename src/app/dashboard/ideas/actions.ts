@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth/guards";
 import { ideaSchema } from "@/lib/validation/idea";
-import { limits } from "@/config/limits";
+import { getEntitlements } from "@/lib/billing/entitlements";
 import type { ActionState } from "@/types";
 
 export async function createIdeaAction(_prev: ActionState, fd: FormData): Promise<ActionState> {
@@ -15,10 +15,11 @@ export async function createIdeaAction(_prev: ActionState, fd: FormData): Promis
   });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 
+  const ent = await getEntitlements(supabase, user.id);
   const { count } = await supabase
     .from("business_ideas").select("id", { count: "exact", head: true }).neq("status", "archived");
-  if ((count ?? 0) >= limits.maxActiveIdeas) {
-    return { error: "Your plan allows " + limits.maxActiveIdeas + " active idea(s). Archive one to add another." };
+  if ((count ?? 0) >= ent.maxIdeas) {
+    return { error: "Your " + ent.planName + " plan allows " + ent.maxIdeas + " active idea" + (ent.maxIdeas === 1 ? "" : "s") + ". Archive one or upgrade on the Billing page." };
   }
 
   const { data, error } = await supabase

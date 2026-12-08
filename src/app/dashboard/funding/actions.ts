@@ -3,12 +3,15 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth/guards";
+import { featureDenied } from "@/lib/billing/entitlements";
 
 const idSchema = z.string().uuid();
 
 export async function toggleSaveAction(ideaId: string, sourceId: string, save: boolean): Promise<{ error?: string }> {
   if (!idSchema.safeParse(ideaId).success || !idSchema.safeParse(sourceId).success) return { error: "Listing not found." };
   const { supabase, user } = await requireUser();
+  const denied = await featureDenied(supabase, user.id, "funding");
+  if (denied) return { error: denied };
   const { data: idea } = await supabase.from("business_ideas").select("id").eq("id", ideaId).maybeSingle();
   if (!idea) return { error: "Idea not found." };
 

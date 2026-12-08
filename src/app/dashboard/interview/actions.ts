@@ -10,6 +10,7 @@ import {
 } from "@/lib/ai/interview";
 import { countRecentUsage, logUsage } from "@/lib/ai/usage";
 import { limits } from "@/config/limits";
+import { aiDailyLimit } from "@/lib/billing/entitlements";
 
 type Result = { error?: string };
 
@@ -35,7 +36,7 @@ async function runTurn(ideaId: string, rawText: string): Promise<Result> {
   }
 
   const used = await countRecentUsage(supabase, user.id);
-  if (used >= limits.aiMessagesPer24h) return { error: "Daily AI usage limit reached. Please try again tomorrow." };
+  if (used >= (await aiDailyLimit(supabase, user.id))) return { error: "Daily AI usage limit reached. Please try again tomorrow." };
 
   const { data: hist } = await supabase
     .from("interview_messages").select("role,content").eq("interview_id", interview.id)

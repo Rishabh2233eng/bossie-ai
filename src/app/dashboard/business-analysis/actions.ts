@@ -8,6 +8,7 @@ import { answeredCount, MIN_FOR_REPORT, type Answers } from "@/lib/ai/interview"
 import { BATCHES, buildReportPrompt, normalizeBatch, type Report, type Section, type Competitor } from "@/lib/ai/report";
 import { countRecentUsage, logUsage } from "@/lib/ai/usage";
 import { limits } from "@/config/limits";
+import { aiDailyLimit, reportsDailyLimit } from "@/lib/billing/entitlements";
 
 type Result = { error?: string };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -30,11 +31,11 @@ export async function generateReportAction(ideaId: string): Promise<Result> {
   const { count: recent } = await supabase
     .from("business_analyses").select("id", { count: "exact", head: true })
     .eq("user_id", user.id).gte("created_at", since);
-  if ((recent ?? 0) >= limits.reportsPer24h) {
-    return { error: "You have reached the limit of " + limits.reportsPer24h + " reports per day. Try again tomorrow." };
+  if ((recent ?? 0) >= (await reportsDailyLimit(supabase, user.id))) {
+    return { error: "You have reached the limit of " + (await reportsDailyLimit(supabase, user.id)) + " reports per day. Try again tomorrow." };
   }
   const used = await countRecentUsage(supabase, user.id);
-  if (used + BATCHES.length * 2 > limits.aiMessagesPer24h) {
+  if (used + BATCHES.length * 2 > (await aiDailyLimit(supabase, user.id))) {
     return { error: "Daily AI usage limit reached. Please try again tomorrow." };
   }
 

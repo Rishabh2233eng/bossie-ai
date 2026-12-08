@@ -2,10 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth/guards";
+import { featureDenied } from "@/lib/billing/entitlements";
 import { inputsSchema } from "@/lib/validation/financial";
 
 export async function saveModelAction(ideaId: string, inputs: unknown): Promise<{ error?: string }> {
   const { supabase, user } = await requireUser();
+  const denied = await featureDenied(supabase, user.id, "financial_planning");
+  if (denied) return { error: denied };
   const parsed = inputsSchema.safeParse(inputs);
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 

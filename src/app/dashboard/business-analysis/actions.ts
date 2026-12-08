@@ -1,5 +1,6 @@
 "use server";
 
+import { logErr } from "@/lib/errors";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth/guards";
 import { getProvider, AiNotConfiguredError, AiRequestError } from "@/lib/ai/provider";
@@ -71,7 +72,7 @@ export async function generateReportAction(ideaId: string): Promise<Result> {
         if (out.feasibility_rating) rating = out.feasibility_rating as Report["feasibility_rating"];
         done = true;
       } catch (e) {
-        console.error("Report batch " + batch.id + " attempt " + (attempt + 1) + " failed:", e);
+        await logErr("Report batch " + batch.id + " attempt " + (attempt + 1) + " failed:", e);
         const limited = e instanceof AiRequestError && e.status === 429;
         if (limited) rateLimited = true;
         if (attempt < 4) await sleep(Math.min(limited ? ((e as AiRequestError).retryAfterMs ?? 20000) + 1500 : 1000, 65000));

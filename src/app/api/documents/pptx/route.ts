@@ -1,3 +1,4 @@
+import { logErr } from "@/lib/errors";
 import { NextResponse, type NextRequest } from "next/server";
 import { loadDocument } from "@/lib/export/load";
 import { buildDeckPptx } from "@/lib/export/pptx";
@@ -21,7 +22,7 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (e) {
-    console.error("PPTX export failed:", e);
+    await logErr("PPTX export failed:", e);
     return NextResponse.json({ error: "Could not build the PowerPoint file." }, { status: 500 });
   }
 }

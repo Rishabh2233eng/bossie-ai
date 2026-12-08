@@ -20,6 +20,7 @@ export const adminNav = [
   { href: "/admin/users", label: "Users" },
   { href: "/admin/subscriptions", label: "Subscriptions" },
   { href: "/admin/usage", label: "Usage" },
+  { href: "/admin/errors", label: "Errors" },
   { href: "/admin/content", label: "Content" },
   { href: "/admin/funding-sources", label: "Funding sources" },
   { href: "/admin/system-settings", label: "System settings" },

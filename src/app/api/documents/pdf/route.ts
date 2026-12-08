@@ -1,3 +1,4 @@
+import { logErr } from "@/lib/errors";
 import { NextResponse, type NextRequest } from "next/server";
 import { loadDocument } from "@/lib/export/load";
 import { buildDocPdf, buildDeckPdf } from "@/lib/export/pdf";
@@ -29,7 +30,7 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (e) {
-    console.error("PDF export failed:", e);
+    await logErr("PDF export failed:", e);
     return NextResponse.json({ error: "Could not build the PDF." }, { status: 500 });
   }
 }

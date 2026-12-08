@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/guards";
+import { gateFeature } from "@/lib/billing/gate";
 import { Planner } from "@/components/financial/planner";
 import { Button } from "@/components/ui/button";
 import { EMPTY_INPUTS, type Inputs } from "@/lib/finance/calculations";
@@ -12,7 +13,8 @@ export const metadata: Metadata = { title: "Financial planning" };
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
   const ideaId = typeof sp.idea === "string" ? sp.idea : null;
-  const { supabase, profile } = await requireUser();
+  const { supabase, profile, user } = await requireUser();
+  { const g = await gateFeature(supabase, user.id, "financial_planning"); if (g) return g; }
 
   if (!ideaId) {
     const { data } = await supabase

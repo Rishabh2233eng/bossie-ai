@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth/guards";
+import { gateFeature } from "@/lib/billing/gate";
 import { resolveIdea } from "@/lib/ideas/resolve";
 import { FundingFilters, type FilterValues } from "@/components/funding/filters";
 import { FundingCard } from "@/components/funding/funding-card";
@@ -16,7 +17,8 @@ const pick = (v: string | string[] | undefined) => (typeof v === "string" ? v : 
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const { supabase, profile } = await requireUser();
+  const { supabase, profile, user } = await requireUser();
+  { const g = await gateFeature(supabase, user.id, "funding"); if (g) return g; }
   const r = await resolveIdea(supabase, pick(sp.idea) || null, "/dashboard/funding", "Funding");
   if (!r.idea) return r.node;
   const idea = r.idea;

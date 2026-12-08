@@ -9,6 +9,7 @@ import { extractJson } from "@/lib/ai/json";
 import { answeredCount, MIN_FOR_REPORT, type Answers } from "@/lib/ai/interview";
 import { countRecentUsage, logUsage } from "@/lib/ai/usage";
 import { limits } from "@/config/limits";
+import { aiDailyLimit, featureDenied } from "@/lib/billing/entitlements";
 import {
   SPECS, normalizePart, normalizeAll, assembleDeck, normalizeDeckSlides, digest, docTitle, type Kind,
 } from "./toolkit";
@@ -26,6 +27,8 @@ export type PartResult = {
 const kindSchema = z.enum(["names", "branding", "plan", "deck", "marketing"]);
 const idSchema = z.string().uuid();
 const SAVES_PER_DAY = 20;
+const FEATURE_FOR: Record<string, string> = { names: "branding", branding: "branding", plan: "business_plan", deck: "pitch_deck", marketing: "marketing" };
+
 
 function retryMs(e: unknown): number | undefined {
   const m = e instanceof Error ? /try again in (?:(\d+)m)?([\d.]+)s/i.exec(e.message) : null;
@@ -62,6 +65,8 @@ export async function generateToolkitPartAction(ideaId: string, kind: string, pa
   if (JSON.stringify(prior ?? {}).length > 60000) return { error: "Progress data was too large. Please start again." };
 
   const { supabase, user, profile } = await requireUser();
+  const denied = await featureDenied(supabase, user.id, FEATURE_FOR[k.data]);
+  if (denied) return { error: denied };
   const { data: idea } = await supabase.from("business_ideas").select("id,title,description").eq("id", ideaId).maybeSingle();
   if (!idea) return { error: "Idea not found." };
 
@@ -70,7 +75,7 @@ export async function generateToolkitPartAction(ideaId: string, kind: string, pa
   if (SPECS[k.data].needsInterview && answeredCount(answers) < MIN_FOR_REPORT) {
     return { error: "Cover at least " + MIN_FOR_REPORT + " interview topics first." };
   }
-  if ((await countRecentUsage(supabase, user.id)) + 1 > limits.aiMessagesPer24h) {
+  if ((await countRecentUsage(supabase, user.id)) + 1 > (await aiDailyLimit(supabase, user.id))) {
     return { error: "Daily AI usage limit reached. Please try again tomorrow." };
   }
 
@@ -107,6 +112,8 @@ export async function saveToolkitAction(ideaId: string, kind: string, flat: unkn
   const k = kindSchema.safeParse(kind);
   if (!k.success || !idSchema.safeParse(ideaId).success) return { error: "Unknown request." };
   const { supabase, user } = await requireUser();
+  const denied = await featureDenied(supabase, user.id, FEATURE_FOR[k.data]);
+  if (denied) return { error: denied };
   const { data: idea } = await supabase.from("business_ideas").select("id,title").eq("id", ideaId).maybeSingle();
   if (!idea) return { error: "Idea not found." };
 

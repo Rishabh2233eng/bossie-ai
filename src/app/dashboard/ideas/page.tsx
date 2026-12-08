@@ -3,19 +3,20 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth/guards";
 import { IdeaForm } from "@/components/ideas/idea-form";
 import { archiveIdeaAction } from "./actions";
-import { limits } from "@/config/limits";
+import { getEntitlements } from "@/lib/billing/entitlements";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = { title: "Ideas" };
 
 export default async function Page() {
-  const { supabase } = await requireUser();
+  const { supabase, user } = await requireUser();
+  const ent = await getEntitlements(supabase, user.id);
   const { data } = await supabase
     .from("business_ideas").select("id,title,description,status")
     .neq("status", "archived").order("created_at", { ascending: false });
   const ideas = data ?? [];
-  const atLimit = ideas.length >= limits.maxActiveIdeas;
+  const atLimit = ideas.length >= ent.maxIdeas;
 
   return (
     <div className="space-y-6">
@@ -41,9 +42,12 @@ export default async function Page() {
       <Card>
         <CardHeader><CardTitle>Add a new idea</CardTitle></CardHeader>
         <CardContent>
-          {atLimit
-            ? <p className="text-sm text-muted-foreground">Your current plan allows {limits.maxActiveIdeas} active idea. Archive an idea to add another. Higher plans arrive with subscriptions.</p>
-            : <IdeaForm />}
+          {atLimit ? (
+            <p className="text-sm text-muted-foreground">
+              Your {ent.planName} plan allows {ent.maxIdeas} active idea{ent.maxIdeas === 1 ? "" : "s"}. Archive an idea to add another, or{" "}
+              <Link href="/dashboard/billing" className="text-accent hover:underline">view plans</Link>.
+            </p>
+          ) : <IdeaForm />}
         </CardContent>
       </Card>
     </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth/guards";
+import { gateFeature } from "@/lib/billing/gate";
 import { resolveIdea } from "@/lib/ideas/resolve";
 import { aiConfigured } from "@/lib/ai/provider";
 import { answeredCount, MIN_FOR_REPORT, type Answers } from "@/lib/ai/interview";
@@ -13,7 +14,8 @@ export const metadata: Metadata = { title: "Business plan" };
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const { supabase } = await requireUser();
+  const { supabase, user } = await requireUser();
+  { const g = await gateFeature(supabase, user.id, "business_plan"); if (g) return g; }
   const r = await resolveIdea(supabase, typeof sp.idea === "string" ? sp.idea : null, "/dashboard/business-plan", "Business plan");
   if (!r.idea) return r.node;
 

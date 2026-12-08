@@ -1,5 +1,6 @@
 "use server";
 
+import { logErr } from "@/lib/errors";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth/guards";
@@ -64,7 +65,7 @@ export async function startCheckoutAction(planCode: string): Promise<CheckoutIni
       { onConflict: "user_id" }
     );
     if (error) {
-      console.error("Subscription row failed:", error.message);
+      await logErr("Subscription row failed:", error.message);
       return { error: "Could not start checkout. Please try again." };
     }
     return {
@@ -72,7 +73,7 @@ export async function startCheckoutAction(planCode: string): Promise<CheckoutIni
       email: user.email ?? undefined, name: profile?.full_name ?? undefined,
     };
   } catch (e) {
-    console.error("Checkout start failed:", e);
+    await logErr("Checkout start failed:", e);
     return { error: "Could not start checkout: " + friendly(e) };
   }
 }
@@ -108,7 +109,7 @@ export async function verifyPaymentAction(i: { paymentId: string; subscriptionId
       ? { message: "Payment confirmed. Your plan is active." }
       : { message: "Payment received. Your plan switches on as soon as Razorpay confirms the first charge. Use Refresh status in a minute." };
   } catch (e) {
-    console.error("Payment verification failed:", e);
+    await logErr("Payment verification failed:", e);
     return { error: "Your payment was signed correctly but we could not confirm it with Razorpay. Use Refresh status in a minute. " + friendly(e) };
   }
 }
@@ -127,7 +128,7 @@ export async function syncSubscriptionAction(): Promise<Result> {
     refresh();
     return { message: "Status refreshed from Razorpay: " + (sub.status ?? "unknown") + "." };
   } catch (e) {
-    console.error("Sync failed:", e);
+    await logErr("Sync failed:", e);
     return { error: "Could not refresh: " + friendly(e) };
   }
 }
@@ -148,7 +149,7 @@ export async function cancelSubscriptionAction(): Promise<Result> {
     refresh();
     return { message: "Your subscription will not renew. You keep your plan until the end of the period you have paid for." };
   } catch (e) {
-    console.error("Cancel failed:", e);
+    await logErr("Cancel failed:", e);
     return { error: "Could not cancel: " + friendly(e) };
   }
 }

@@ -1,5 +1,6 @@
 "use server";
 
+import { logErr } from "@/lib/errors";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth/guards";
 import { getProvider, AiNotConfiguredError } from "@/lib/ai/provider";
@@ -54,7 +55,7 @@ async function runTurn(ideaId: string, rawText: string): Promise<Result> {
     ]);
   } catch (e) {
     if (e instanceof AiNotConfiguredError) return { error: e.message };
-    console.error("AI request failed:", e);
+    await logErr("AI request failed:", e);
     return { error: "The AI could not respond right now. Please try again." };
   }
 
@@ -62,7 +63,7 @@ async function runTurn(ideaId: string, rawText: string): Promise<Result> {
   try {
     turn = turnSchema.parse(extractJson(result.text));
   } catch (e) {
-    console.error("AI response unreadable:", e, result.text.slice(0, 300));
+    await logErr("AI response unreadable:", e, result.text.slice(0, 300));
     return { error: "The AI gave an unreadable answer. Please send your message again." };
   }
 

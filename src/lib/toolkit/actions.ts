@@ -1,5 +1,6 @@
 "use server";
 
+import { logErr } from "@/lib/errors";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -90,7 +91,7 @@ export async function generateToolkitPartAction(ideaId: string, kind: string, pa
     res = await getProvider().chat(messages, { temperature: creative ? 0.7 : 0.4, maxTokens: 2400 });
   } catch (e) {
     if (e instanceof AiNotConfiguredError) return { error: e.message };
-    console.error("Toolkit " + k.data + " part " + partId + " request failed:", e);
+    await logErr("Toolkit " + k.data + " part " + partId + " request failed:", e);
     if (statusOf(e) === 429) return { error: "Rate limit reached.", retryable: true, retryAfterMs: retryMs(e) ?? 20000 };
     return { error: "The AI could not respond right now.", retryable: true, retryAfterMs: 3000 };
   }
@@ -103,7 +104,7 @@ export async function generateToolkitPartAction(ideaId: string, kind: string, pa
   try {
     return { content: normalizePart(k.data, extractJson(res.text), part.keys), model: res.model };
   } catch (e) {
-    console.error("Toolkit " + k.data + " part " + partId + " unreadable:", e, res.text.slice(0, 300));
+    await logErr("Toolkit " + k.data + " part " + partId + " unreadable:", e, res.text.slice(0, 300));
     return { error: "The AI gave an unreadable answer for this part.", retryable: true, retryAfterMs: 1000 };
   }
 }
@@ -154,7 +155,7 @@ export async function saveToolkitAction(ideaId: string, kind: string, flat: unkn
   const { error: docErr } = await supabase.from("generated_documents").insert({
     idea_id: idea.id, user_id: user.id, kind: kind2, title: docTitle(kind2, idea.title, version), source_id: saved.id,
   });
-  if (docErr) console.error("Library entry failed:", docErr.message);
+  if (docErr) await logErr("Library entry failed:", docErr.message);
 
   revalidatePath("/dashboard", "layout");
   return {};

@@ -16,6 +16,8 @@ export async function loadDocument(type: string | null, id: string | null): Prom
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { status: 401, error: "Please log in." };
+  const { data: prof } = await supabase.from("profiles").select("suspended").eq("id", user.id).maybeSingle();
+  if (prof?.suspended === true) return { status: 401, error: "This account is suspended." };
 
   const kind = t.data;
   const table = kind === "plan" ? "business_plans" : kind === "deck" ? "pitch_decks" : "brand_assets";

@@ -1,3 +1,4 @@
+import { logErr } from "@/lib/errors";
 import { NextResponse, type NextRequest } from "next/server";
 import { adminClient, adminConfigured } from "@/lib/supabase/admin";
 import { verifyWebhookSignature } from "@/lib/payments/verify";
@@ -33,7 +34,7 @@ export async function POST(req: NextRequest) {
     if (eventId) await admin.from("webhook_events").insert({ event_id: eventId, event: event.event ?? null });
     return NextResponse.json({ ok: true, outcome });
   } catch (e) {
-    console.error("Webhook processing failed:", e);
+    await logErr("Webhook processing failed:", e);
     return NextResponse.json({ error: "Processing failed." }, { status: 500 }); // Razorpay will retry
   }
 }

@@ -6,9 +6,11 @@
   --primary: #0b1b3a;
   --primary-foreground: #ffffff;
   --accent: #2563eb;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --border: #e2e8f0;
+  --accent-soft: #eaf1ff;
+  --muted: #f4f6fb;
+  --muted-foreground: #5b6b86;
+  --border: #e3e8f1;
+  --shadow-card: 0 1px 2px rgb(11 27 58 / 0.04), 0 6px 18px -8px rgb(11 27 58 / 0.10);
 }
 
 @theme inline {
@@ -17,13 +19,47 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
 }
 
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: #cfe0ff; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+input, select, textarea { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: #c5cfe0; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--accent); }
+
+/* Soft shadow for every existing card-like box, so older pages match the new look */
+.rounded-2xl.border.bg-background,
+.rounded-xl.border.bg-background { box-shadow: var(--shadow-card); }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--primary); color: var(--primary-foreground);
+  padding: 0.5rem 1rem; border-radius: 0.5rem; transition: top 0.15s ease;
+}
+.skip-link:focus { top: 1rem; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up 0.45s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

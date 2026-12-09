@@ -2,22 +2,48 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  LayoutDashboard, Lightbulb, MessageSquare, Search, FileText, Palette, Megaphone, Presentation,
+  Calculator, ListChecks, Landmark, Folder, ShieldCheck, Settings, CreditCard, Users, Activity, Bug, Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function NavLinks({ items, orientation }: {
-  items: { href: string; label: string }[]; orientation: "vertical" | "horizontal";
-}) {
+const ICONS: Record<string, LucideIcon> = {
+  overview: LayoutDashboard, ideas: Lightbulb, interview: MessageSquare, analysis: Search, plan: FileText,
+  branding: Palette, marketing: Megaphone, deck: Presentation, financials: Calculator, tasks: ListChecks,
+  funding: Landmark, documents: Folder, privacy: ShieldCheck, settings: Settings, billing: CreditCard,
+  users: Users, usage: Activity, errors: Bug, content: FileText, system: Wrench,
+};
+
+export type NavItem = { href: string; label: string; icon?: string; group?: string };
+
+export function NavLinks({ items, onNavigate }: { items: NavItem[]; orientation?: string; onNavigate?: () => void }) {
   const pathname = usePathname();
+  let lastGroup = "";
   return (
-    <nav aria-label="Sidebar" className={cn("flex gap-1", orientation === "vertical" ? "flex-col" : "overflow-x-auto")}>
-      {items.map((i) => {
-        const active = i.href === items[0].href ? pathname === i.href : pathname.startsWith(i.href);
+    <nav aria-label="Main" className="space-y-0.5">
+      {items.map((i, idx) => {
+        const active = idx === 0 ? pathname === i.href : pathname === i.href || pathname.startsWith(i.href + "/");
+        const Icon = (i.icon && ICONS[i.icon]) || FileText;
+        const showGroup = Boolean(i.group) && i.group !== lastGroup;
+        lastGroup = i.group ?? lastGroup;
         return (
-          <Link key={i.href} href={i.href}
-            className={cn("whitespace-nowrap rounded-lg px-3 py-2 text-sm",
-              active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}>
-            {i.label}
-          </Link>
+          <div key={i.href}>
+            {showGroup && <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{i.group}</p>}
+            <Link
+              href={i.href}
+              onClick={onNavigate}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "group flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors",
+                active ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-primary"
+              )}
+            >
+              <Icon className={cn("h-4 w-4 shrink-0", active ? "text-white" : "text-slate-400 group-hover:text-accent")} />
+              <span className="truncate">{i.label}</span>
+            </Link>
+          </div>
         );
       })}
     </nav>

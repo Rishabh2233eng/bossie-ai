@@ -11,6 +11,7 @@ export const dashboardNav = [
   { href: "/dashboard/action-plan", label: "Action plan" },
   { href: "/dashboard/funding", label: "Funding" },
   { href: "/dashboard/documents", label: "Documents" },
+  { href: "/dashboard/privacy", label: "Privacy and data" },
   { href: "/dashboard/settings", label: "Settings" },
   { href: "/dashboard/billing", label: "Billing" },
 ];
@@ -21,6 +22,7 @@ export const adminNav = [
   { href: "/admin/subscriptions", label: "Subscriptions" },
   { href: "/admin/usage", label: "Usage" },
   { href: "/admin/errors", label: "Errors" },
+  { href: "/admin/privacy", label: "Privacy" },
   { href: "/admin/content", label: "Content" },
   { href: "/admin/funding-sources", label: "Funding sources" },
   { href: "/admin/system-settings", label: "System settings" },

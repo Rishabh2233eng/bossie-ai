@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth/guards";
+import { recordConsents } from "@/lib/privacy/consent";
 import { parseProfileForm } from "@/lib/validation/profile";
 import type { ActionState } from "@/types";
 
@@ -24,6 +25,7 @@ export async function saveProfileAction(_prev: ActionState, fd: FormData): Promi
 
   const { error } = await supabase.from("profiles").update(update).eq("id", user.id);
   if (error) return { error: "Could not save your profile. Please try again." };
+  if (update.terms_accepted_at) await recordConsents(supabase, user.id);
 
   if (mode === "onboarding") redirect("/dashboard");
   revalidatePath("/dashboard", "layout");

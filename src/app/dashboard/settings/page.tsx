@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { requireUser } from "@/lib/auth/guards";
 import { ProfileForm } from "@/components/profile/profile-form";
 
@@ -14,7 +15,7 @@ export default async function Page() {
         <ProfileForm profile={profile} mode="settings" needsConsent={!profile?.terms_accepted_at} />
       </div>
       <p className="text-xs text-muted-foreground">
-        Data export and account deletion requests will be added in the privacy module.
+        Download your data, ask for a correction or deletion, and review your consent records on the <Link href="/dashboard/privacy" className="text-accent hover:underline">Privacy and data</Link> page.
       </p>
     </div>
   );

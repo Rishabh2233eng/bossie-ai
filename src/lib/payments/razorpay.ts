@@ -53,3 +53,5 @@ export const fetchSubscription = (id: string) => call<RzpSubscription>("GET", "/
 export const fetchPayment = (id: string) => call<RzpPayment>("GET", "/payments/" + encodeURIComponent(id));
 export const cancelSubscription = (id: string) =>
   call<RzpSubscription>("POST", "/subscriptions/" + encodeURIComponent(id) + "/cancel", { cancel_at_cycle_end: 1 });
+export const cancelSubscriptionNow = (id: string) =>
+  call<RzpSubscription>("POST", "/subscriptions/" + encodeURIComponent(id) + "/cancel", { cancel_at_cycle_end: 0 });

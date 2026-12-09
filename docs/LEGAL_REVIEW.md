@@ -1,0 +1,26 @@
+# Legal review checklist (for a qualified Indian lawyer)
+
+This software has privacy and security features. Having features is not the same as being compliant.
+
+## Texts
+- Privacy Policy, Terms and Conditions, consent wording and refund policy: all are drafts.
+- Notice content and language: what must be shown at the point of collection, and in which languages.
+
+## DPDP Act 2023 and DPDP Rules 2025
+- Which obligations apply to you today (check the current commencement dates) and which are phased in.
+- Whether you are a Data Fiduciary or Significant Data Fiduciary, and any registration, officer or audit duties.
+- Time limits for responding to access, correction and deletion requests. The admin queue has no automatic deadline.
+- Grievance officer details and the published grievance process.
+- Personal data breach response and notification procedure (none is built).
+- Children under 18: verifiable parental consent rules. The app has NO age check.
+- Transfers outside India: Supabase region, the AI provider and the hosting provider.
+- Processor agreements with Supabase, the AI provider, Razorpay and the host.
+
+## Retention
+- How long to keep payment records (accounting and tax law). The app keeps them without the person's name after deletion.
+- How long to keep security audit logs. Older entries may contain email addresses in their details.
+- Retention periods for error logs, webhook records, AI usage logs and generated documents. Current values are placeholders.
+
+## Money
+- GST invoicing and tax treatment of subscriptions (the app generates no invoices).
+- Terms for cancellation, renewals and refunds.

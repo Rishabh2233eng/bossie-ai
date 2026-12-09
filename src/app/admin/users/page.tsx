@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/guards";
+import { logAudit } from "@/lib/audit";
 import { UserActions } from "@/components/admin/user-actions";
 import { Button } from "@/components/ui/button";
 import { cleanSearch, pageRange } from "@/lib/admin/helpers";
@@ -15,6 +16,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   const { supabase, user } = await requireAdmin();
   const q = cleanSearch(sp.q);
   const { page, from, to } = pageRange(sp.p, SIZE);
+  await logAudit({ actorId: user.id, action: "admin.view_users", entityType: "user_list", meta: { searched: Boolean(q), page } });
 
   let query = supabase
     .from("profiles")

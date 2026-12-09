@@ -1,32 +1,30 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/guards";
 import { signOutAction } from "@/app/(auth)/actions";
-import { NavLinks } from "@/components/layout/dashboard-nav";
+import { AppShell } from "@/components/layout/app-shell";
+import { Button } from "@/components/ui/button";
 import { dashboardNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
-import { Button } from "@/components/ui/button";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { profile, user } = await requireUser();
   if (!profile || !profile.onboarding_completed || !profile.terms_accepted_at) redirect("/onboarding");
 
-  return (
-    <div className="min-h-screen bg-muted">
-      <header className="flex h-14 items-center justify-between border-b border-border bg-background px-4">
-        <Link href="/dashboard" className="font-bold text-primary">{siteConfig.name}</Link>
-        <div className="flex items-center gap-3">
-          <span className="hidden text-sm text-muted-foreground sm:inline">{profile.full_name ?? user.email}</span>
-          <form action={signOutAction}><Button variant="outline" size="sm" type="submit">Log out</Button></form>
-        </div>
-      </header>
-      <div className="border-b border-border bg-background p-2 md:hidden">
-        <NavLinks items={dashboardNav} orientation="horizontal" />
+  const userSlot = (
+    <div className="space-y-3">
+      <div className="min-w-0">
+        <p className="truncate text-sm font-medium text-primary">{profile.full_name ?? user.email}</p>
+        <p className="truncate text-xs text-muted-foreground">{user.email}</p>
       </div>
-      <div className="mx-auto flex max-w-7xl gap-6 p-4">
-        <aside className="hidden w-52 shrink-0 md:block"><NavLinks items={dashboardNav} orientation="vertical" /></aside>
-        <div className="min-w-0 flex-1">{children}</div>
-      </div>
+      <form action={signOutAction}>
+        <Button variant="outline" size="sm" className="w-full" type="submit">Log out</Button>
+      </form>
     </div>
+  );
+
+  return (
+    <AppShell items={dashboardNav} brand={siteConfig.name} homeHref="/dashboard" userSlot={userSlot}>
+      {children}
+    </AppShell>
   );
 }

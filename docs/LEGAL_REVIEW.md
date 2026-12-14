@@ -24,3 +24,10 @@ This software has privacy and security features. Having features is not the same
 ## Money
 - GST invoicing and tax treatment of subscriptions (the app generates no invoices).
 - Terms for cancellation, renewals and refunds.
+
+## Video interview
+- Recordings of a person's face and voice are personal data. Confirm the lawful basis, consent wording and retention period.
+- Audio is sent to a third-party speech-to-text provider and transcripts go to the AI provider. Confirm agreements, data location and whether they keep or train on the data.
+- Recording consent is stored with a policy version. There is no re-consent flow when the policy changes.
+- The app deliberately does not analyse faces, voices or emotions. Keep it that way unless counsel and a bias review approve.
+- Orphaned uploads (a tab closed mid-upload) can remain until the account is deleted.Hope it finds well

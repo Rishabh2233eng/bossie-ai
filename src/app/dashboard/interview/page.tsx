@@ -1,71 +1,61 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/guards";
+import { resolveIdea } from "@/lib/ideas/resolve";
 import { aiConfigured } from "@/lib/ai/provider";
-import { ChatWindow, type Msg } from "@/components/interview/chat-window";
+import { sttConfigured } from "@/lib/ai/stt";
+import { answeredCount, type Answers } from "@/lib/ai/interview";
+import type { Review } from "@/lib/interview/review";
 import { AnswersPanel } from "@/components/interview/answers-panel";
-import { Button } from "@/components/ui/button";
-import type { Answers } from "@/lib/ai/interview";
+import { VideoInterview } from "@/components/interview/video-interview";
+import { ConversationLog, ReviewPanel, DeleteAllRecordings, type LogMessage, type VideoInfo } from "@/components/interview/conversation-log";
 import type { SearchParams } from "@/types";
 
-export const metadata: Metadata = { title: "AI Interview" };
+export const metadata: Metadata = { title: "AI interview" };
+export const maxDuration = 120;
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const ideaId = typeof sp.idea === "string" ? sp.idea : null;
-  const { supabase } = await requireUser();
+  const { supabase, user } = await requireUser();
+  const r = await resolveIdea(supabase, typeof sp.idea === "string" ? sp.idea : null, "/dashboard/interview", "AI interview");
+  if (!r.idea) return r.node;
+  const idea = r.idea;
 
-  if (!ideaId) {
-    const { data } = await supabase
-      .from("business_ideas").select("id,title").neq("status", "archived").order("created_at", { ascending: false });
-    if (!data || data.length === 0) {
-      return (
-        <div className="space-y-3">
-          <h1 className="text-2xl font-bold text-primary">AI interview</h1>
-          <p className="text-sm text-muted-foreground">Add a business idea first, then the interview starts.</p>
-          <Button asChild variant="accent"><Link href="/dashboard/ideas">Add an idea</Link></Button>
-        </div>
-      );
-    }
-    if (data.length === 1) redirect("/dashboard/interview?idea=" + data[0].id);
-    return (
-      <div className="space-y-3">
-        <h1 className="text-2xl font-bold text-primary">Choose an idea</h1>
-        {data.map((i) => (
-          <Link key={i.id} href={"/dashboard/interview?idea=" + i.id}
-            className="block rounded-xl border border-border bg-background p-4 hover:bg-muted">{i.title}</Link>
-        ))}
-      </div>
-    );
-  }
-
-  const { data: idea } = await supabase
-    .from("business_ideas").select("id,title").eq("id", ideaId).maybeSingle();
-  if (!idea) notFound();
-
-  const { data: interview } = await supabase
-    .from("interviews").select("id,status,answers").eq("idea_id", idea.id).maybeSingle();
-
-  let messages: Msg[] = [];
+  const { data: interview } = await supabase.from("interviews").select("id,status,answers,review").eq("idea_id", idea.id).maybeSingle();
+  let messages: LogMessage[] = [];
   if (interview) {
-    const { data: rows } = await supabase
-      .from("interview_messages").select("id,role,content").eq("interview_id", interview.id)
-      .order("created_at", { ascending: true });
-    messages = (rows ?? []) as Msg[];
+    const { data: rows } = await supabase.from("interview_messages").select("id,role,content").eq("interview_id", interview.id).order("created_at", { ascending: true });
+    messages = (rows ?? []) as LogMessage[];
   }
+  const [vidRes, consRes] = await Promise.all([
+    supabase.from("video_answers").select("id,message_id,duration_seconds,feedback,storage_path").eq("idea_id", idea.id).eq("status", "submitted").order("created_at", { ascending: true }),
+    supabase.from("consents").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("purpose", "recording"),
+  ]);
+  const videos: VideoInfo[] = (vidRes.data ?? []).map((v) => ({
+    id: v.id as string, messageId: (v.message_id as string | null) ?? null, duration: Number(v.duration_seconds),
+    feedback: (v.feedback as string | null) ?? null, hasFile: Boolean(v.storage_path),
+  }));
+  const answers = (interview?.answers ?? {}) as Answers;
+  const lastQuestion = [...messages].reverse().find((m) => m.role === "assistant")?.content ?? null;
+  const aiReady = aiConfigured();
 
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold text-primary">{idea.title}</h1>
-        <p className="text-sm text-muted-foreground">Your answers save automatically. You can leave and resume any time.</p>
+        <h1 className="text-2xl font-bold text-primary">{idea.title}: AI interview</h1>
+        <p className="text-sm text-muted-foreground">Answer by video, by voice, or in writing. Your answers save automatically and you can resume any time.</p>
       </div>
+      {vidRes.error && <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">Recordings could not be loaded. Make sure the video-interview database migration has been run.</p>}
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <ChatWindow ideaId={idea.id} messages={messages} aiReady={aiConfigured()} />
+        <div className="space-y-4 lg:col-span-2">
+          <VideoInterview ideaId={idea.id} userId={user.id} question={lastQuestion} hasMessages={messages.length > 0}
+            sttReady={sttConfigured()} aiReady={aiReady} consented={(consRes.count ?? 0) > 0} />
+          <ConversationLog messages={messages} videos={videos} />
+          <DeleteAllRecordings count={videos.filter((v) => v.hasFile).length} />
         </div>
-        <AnswersPanel ideaId={idea.id} answers={(interview?.answers ?? {}) as Answers} completed={interview?.status === "completed"} />
+        <div className="space-y-4">
+          <AnswersPanel ideaId={idea.id} answers={answers} completed={interview?.status === "completed"} />
+          <ReviewPanel ideaId={idea.id} review={(interview?.review ?? null) as Review | null} canGenerate={answeredCount(answers) >= 3} aiReady={aiReady} />
+        </div>
       </div>
     </div>
   );

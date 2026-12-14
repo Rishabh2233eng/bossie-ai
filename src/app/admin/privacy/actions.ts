@@ -75,6 +75,17 @@ export async function deleteAccountAction(requestId: string, confirm: string): P
 
   // Remove free-text the person wrote in their requests before the account goes
   await admin.from("data_requests").update({ details: null }).eq("user_id", targetId);
+  for (let i = 0; i < 10; i++) {
+    const files = await admin.storage.from("interview-videos").list(targetId, { limit: 1000 });
+    if (files.error) {
+      if (/not found/i.test(files.error.message)) break;
+      return { error: "Could not check this person's recordings, so nothing was deleted. Try again." };
+    }
+    const names = (files.data ?? []).map((f) => targetId + "/" + f.name);
+    if (names.length === 0) break;
+    const rm = await admin.storage.from("interview-videos").remove(names);
+    if (rm.error) return { error: "Could not delete this person's recordings, so the account was not deleted. Try again." };
+  }
   const { error } = await admin.auth.admin.deleteUser(targetId);
   if (error) {
     console.error("Account deletion failed:", error.message);

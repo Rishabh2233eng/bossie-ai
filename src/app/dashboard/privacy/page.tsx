@@ -77,7 +77,7 @@ export default async function Page() {
         {consents.length === 0 ? <p className="text-sm text-muted-foreground">No consent records found.</p> : (
           <ul className="space-y-1 text-sm">
             {consents.map((c) => (
-              <li key={c.id as string}>{c.purpose === "terms" ? "Terms" : "Privacy Policy"}: version {c.version}, accepted {new Date(c.created_at as string).toLocaleString("en-IN")}</li>
+              <li key={c.id as string}>{c.purpose === "terms" ? "Terms" : c.purpose === "recording" ? "Recording and transcription" : "Privacy Policy"}: version {c.version}, accepted {new Date(c.created_at as string).toLocaleString("en-IN")}</li>
             ))}
           </ul>
         )}

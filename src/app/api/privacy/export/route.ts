@@ -12,7 +12,7 @@ const TABLES: [string, string][] = [
   ["business_analyses", "user_id"], ["competitors", "user_id"], ["financial_models", "user_id"], ["startup_tasks", "user_id"],
   ["business_plans", "user_id"], ["pitch_decks", "user_id"], ["brand_assets", "user_id"], ["generated_documents", "user_id"],
   ["funding_matches", "user_id"], ["subscriptions", "user_id"], ["payments", "user_id"], ["consents", "user_id"],
-  ["data_requests", "user_id"], ["ai_usage_logs", "user_id"],
+  ["data_requests", "user_id"], ["ai_usage_logs", "user_id"], ["video_answers", "user_id"],
 ];
 
 export async function GET() {
@@ -38,6 +38,7 @@ export async function GET() {
       "This file contains the data this service stores about you in its database.",
       "A table marked unavailable could not be read at export time. Contact support if you need it.",
       "Payment card details are handled by Razorpay and are not stored here.",
+      "Interview recording FILES are not inside this JSON. Only their transcripts and details are. Ask support if you need the files.",
     ],
     data: Object.fromEntries(results),
   };

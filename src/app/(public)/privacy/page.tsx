@@ -11,7 +11,7 @@ const parts: { title: string; items: string[] }[] = [
   { title: "What we collect", items: [
     "Account details: your name, email address and sign-in credentials (passwords are handled by our authentication provider).",
     "Profile details you choose to give: state, city, language, experience, business stage, budget and industry.",
-    "Business content: the ideas, interview answers, reports, plans, decks, financial models, tasks and saved funding listings you create.",
+    "Business content: the ideas, interview answers, reports, plans, decks, financial models, tasks and saved funding listings, investor contacts and outreach messages you create.",
     "Interview recordings, if you choose to record video or audio answers: the recording, its transcript and short AI feedback. Recordings are stored privately in your account, and the audio is sent to the speech-to-text provider chosen by the operator.",
     "Billing records: subscription status and payment references from Razorpay. Card and UPI details are handled by Razorpay and are not stored here.",
     "Technical records: AI usage counts, error logs, security audit logs and rate-limit records, which can include identifiers such as your account id.",

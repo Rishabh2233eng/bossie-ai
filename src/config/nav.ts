@@ -12,6 +12,7 @@ export const dashboardNav: NavEntry[] = [
   { href: "/dashboard/financial-planning", label: "Financials", icon: "financials", group: "Build" },
   { href: "/dashboard/action-plan", label: "Action plan", icon: "tasks", group: "Run" },
   { href: "/dashboard/funding", label: "Funding", icon: "funding", group: "Run" },
+  { href: "/dashboard/investors", label: "Investor outreach", icon: "funding", group: "Run" },
   { href: "/dashboard/documents", label: "Documents", icon: "documents", group: "Run" },
   { href: "/dashboard/privacy", label: "Privacy and data", icon: "privacy", group: "Account" },
   { href: "/dashboard/settings", label: "Settings", icon: "settings", group: "Account" },

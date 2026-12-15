@@ -38,3 +38,9 @@ This software has privacy and security features. Having features is not the same
 - Emails are sent from the operator's domain on behalf of a user. Confirm liability, terms of use and acceptable-use rules for users.
 - The sender provider (Resend) processes recipients' addresses. Confirm the agreement and data location.
 - LinkedIn messages are deliberately NOT automated because that breaks LinkedIn's terms.
+
+## Investor search agent
+- The app fetches public web pages and stores organization names, role email addresses and LinkedIn company links found on them. Confirm the lawful basis, notice and the rights of the people behind those addresses.
+- Only role addresses on the organization's own domain are accepted, never personal addresses. Confirm this is enough.
+- Confirm the terms of the search provider and of the sites being read (the agent does not read robots.txt).
+- Cold email from the operator's domain on behalf of users: confirm the rules, sender identification, opt-out handling and who is responsible.

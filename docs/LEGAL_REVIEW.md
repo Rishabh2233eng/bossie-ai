@@ -31,3 +31,10 @@ This software has privacy and security features. Having features is not the same
 - Recording consent is stored with a policy version. There is no re-consent flow when the policy changes.
 - The app deliberately does not analyse faces, voices or emotions. Keep it that way unless counsel and a bias review approve.
 - Orphaned uploads (a tab closed mid-upload) can remain until the account is deleted.Hope it finds well
+
+## Investor outreach
+- The app stores third parties' names, emails and LinkedIn links that users add. Confirm the lawful basis, notice, retention and the rights of those people.
+- Unsolicited commercial email to individuals: confirm the rules that apply in India and where recipients live, plus identification and opt-out requirements. The app adds an opt-out line and a shared opt-out list (hashes only).
+- Emails are sent from the operator's domain on behalf of a user. Confirm liability, terms of use and acceptable-use rules for users.
+- The sender provider (Resend) processes recipients' addresses. Confirm the agreement and data location.
+- LinkedIn messages are deliberately NOT automated because that breaks LinkedIn's terms.

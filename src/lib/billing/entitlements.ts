@@ -8,6 +8,7 @@ export const FEATURE_LABELS: Record<string, string> = {
   pitch_deck: "The pitch deck generator",
   financial_planning: "Financial planning",
   funding: "Funding discovery",
+  outreach: "Investor outreach",
 };
 
 export type Entitlements = {

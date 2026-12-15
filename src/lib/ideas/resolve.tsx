@@ -21,13 +21,13 @@ export async function resolveIdea(
         ),
       };
     }
-    if (data.length === 1) redirect(basePath + "?idea=" + data[0].id);
+    if (data.length === 1) redirect(basePath + (basePath.includes("?") ? "&" : "?") + "idea=" + data[0].id);
     return {
       node: (
         <div className="space-y-3">
           <h1 className="text-2xl font-bold text-primary">Choose an idea</h1>
           {data.map((i) => (
-            <Link key={i.id} href={basePath + "?idea=" + i.id}
+            <Link key={i.id} href={basePath + (basePath.includes("?") ? "&" : "?") + "idea=" + i.id}
               className="block rounded-xl border border-border bg-background p-4 hover:bg-muted">{i.title}</Link>
           ))}
         </div>

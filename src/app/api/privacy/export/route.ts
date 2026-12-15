@@ -12,7 +12,7 @@ const TABLES: [string, string][] = [
   ["business_analyses", "user_id"], ["competitors", "user_id"], ["financial_models", "user_id"], ["startup_tasks", "user_id"],
   ["business_plans", "user_id"], ["pitch_decks", "user_id"], ["brand_assets", "user_id"], ["generated_documents", "user_id"],
   ["funding_matches", "user_id"], ["subscriptions", "user_id"], ["payments", "user_id"], ["consents", "user_id"],
-  ["data_requests", "user_id"], ["ai_usage_logs", "user_id"], ["video_answers", "user_id"], ["outreach_contacts", "user_id"], ["outreach_messages", "user_id"], ["outreach_events", "user_id"],
+  ["data_requests", "user_id"], ["ai_usage_logs", "user_id"], ["video_answers", "user_id"], ["outreach_contacts", "user_id"], ["outreach_messages", "user_id"], ["outreach_events", "user_id"], ["outreach_candidates", "user_id"],
 ];
 
 export async function GET() {

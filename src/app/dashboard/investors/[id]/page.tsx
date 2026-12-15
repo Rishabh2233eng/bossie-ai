@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
   return (
     <div className="space-y-5">
-      <Link href={"/dashboard/investors?idea=" + c.idea_id} className="text-sm text-accent hover:underline">Back to all contacts</Link>
+      <Link href={"/dashboard/funding?tab=investors&idea=" + c.idea_id} className="text-sm text-accent hover:underline">Back to all contacts</Link>
       <div>
         <h1 className="text-2xl font-bold text-primary">{c.organization}</h1>
         <p className="text-sm text-muted-foreground">

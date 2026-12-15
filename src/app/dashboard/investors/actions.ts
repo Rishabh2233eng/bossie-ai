@@ -30,6 +30,7 @@ const OUTREACH_TYPES: Record<string, InvestorType> = {
 
 function refresh() {
   revalidatePath("/dashboard/investors", "layout");
+  revalidatePath("/dashboard/funding", "layout");
 }
 
 async function ev(supabase: SupabaseClient, userId: string, contactId: string, kind: string, content: string | null, channel?: string, outcome?: string) {

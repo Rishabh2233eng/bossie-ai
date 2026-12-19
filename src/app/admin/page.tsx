@@ -14,7 +14,7 @@ export default async function Page() {
   const week = new Date(Date.now() - 7 * 86400000).toISOString();
   const head = (t: string) => supabase.from(t).select("*", { count: "exact", head: true });
   const [users, newUsers, ideas, activeSubs, verified, drafts, ai24, errors] = await Promise.all([
-    head("profiles"), head("profiles").gte("created_at", week), head("business_ideas"),
+    head("profiles"), head("profiles").gte("created_at", week), supabase.rpc("admin_idea_count").then((r) => ({ count: r.error ? null : Number(r.data ?? 0), error: r.error })),
     head("subscriptions").eq("status", "active"), head("funding_sources").eq("status", "verified"),
     head("funding_sources").eq("status", "draft"), head("ai_usage_logs").gte("created_at", day),
     head("error_logs").eq("resolved", false),

@@ -98,7 +98,7 @@ export function AgentPanel({ ideaId, candidates, searchReady, aiReady, loadError
         The agent searches the public web, opens each page, and keeps only pages that belong to investors or startup programmes. Emails are shown only when printed on the organization&apos;s own website, and only role addresses (like info@ or pitch@). Results can be wrong, so check each one.
       </p>
       <Button variant="accent" disabled={busy || !searchReady || !aiReady || loadError} onClick={find}>{busy ? "Working…" : "Find investors"}</Button>
-      {!searchReady && <p className="text-sm text-amber-800">Web search is not set up. Add SEARCH_API_KEY to .env.local and restart the server.</p>}
+      {!searchReady && <p className="text-sm text-amber-800">Web search is not set up. Add TAVILY_API_KEY to .env.local and restart the server.</p>}
       {!aiReady && <p className="text-sm text-amber-800">AI is not configured.</p>}
       {loadError && <p role="alert" className="text-sm text-red-700">Could not load results. Make sure the investor agent database migration has been run.</p>}
       {busy && <p role="status" className="rounded-xl bg-blue-50 px-3 py-2 text-sm text-blue-900">{status} Keep this page open.</p>}

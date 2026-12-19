@@ -28,6 +28,7 @@ export default async function Page() {
     supabase.from("plans").select("code,name,tagline,price_inr,max_ideas,ai_messages_per_day,reports_per_day,feature_list")
       .eq("active", true).order("sort_order"),
     supabase.from("payments").select("id,razorpay_payment_id,amount_paise,currency,status,method,paid_at")
+      .eq("user_id", user.id)
       .order("paid_at", { ascending: false }).limit(50),
   ]);
   const plans = plansRes.data ?? [];

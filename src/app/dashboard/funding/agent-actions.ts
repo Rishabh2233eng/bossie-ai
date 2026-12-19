@@ -26,7 +26,7 @@ export async function startDiscoveryAction(ideaId: string): Promise<{ error?: st
   const { supabase, user, profile } = await requireUser();
   const denied = await featureDenied(supabase, user.id, "outreach");
   if (denied) return { error: denied };
-  if (!searchConfigured()) return { error: "Web search is not set up on this server. Add SEARCH_API_KEY to .env.local and restart. You can still add contacts by hand." };
+  if (!searchConfigured()) return { error: "Web search is not set up on this server. Add TAVILY_API_KEY to .env.local and restart. You can still add contacts by hand." };
   const blocked = await checkAll([["discover:" + user.id, 5, 86400]]);
   if (blocked) return { error: blocked };
   const { data: idea } = await supabase.from("business_ideas").select("id").eq("id", ideaId).maybeSingle();
@@ -42,7 +42,7 @@ export async function startDiscoveryAction(ideaId: string): Promise<{ error?: st
       hits.push(...(await webSearch(queries[i], 6)));
     } catch (e) {
       await logErr("Investor search failed:", e);
-      if (i === 0) return { error: "The web search failed. Check SEARCH_API_KEY and your search plan, then try again." };
+      if (i === 0) return { error: "The web search failed. Check your search API key and plan, then try again." };
       break;
     }
     if (i < queries.length - 1) await sleep(1100);

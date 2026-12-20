@@ -13,6 +13,7 @@ const parts: { title: string; items: string[] }[] = [
     "Profile details you choose to give: state, city, language, experience, business stage, budget and industry.",
     "Business content: the ideas, interview answers, reports, plans, decks, financial models, tasks and saved funding listings, investor contacts and outreach messages you create.",
     "Interview recordings, if you choose to record video or audio answers: the recording, its transcript and short AI feedback. Recordings are stored privately in your account, and the audio is sent to the speech-to-text provider chosen by the operator.",
+    "Interview calls: if you invite guests, their video and audio are streamed directly to you, and their audio is included if you record. Guests are shown a notice and a recording indicator.",
     "Billing records: subscription status and payment references from Razorpay. Card and UPI details are handled by Razorpay and are not stored here.",
     "Technical records: AI usage counts, error logs, security audit logs and rate-limit records, which can include identifiers such as your account id.",
   ] },

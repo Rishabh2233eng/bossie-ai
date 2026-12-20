@@ -44,3 +44,8 @@ This software has privacy and security features. Having features is not the same
 - Only role addresses on the organization's own domain are accepted, never personal addresses. Confirm this is enough.
 - Confirm the terms of the search provider and of the sites being read (the agent does not read robots.txt).
 - Cold email from the operator's domain on behalf of users: confirm the rules, sender identification, opt-out handling and who is responsible.
+
+## Interview calls with guests
+- Guests (not account holders) have their video and audio streamed to the host, and their voice is included in the host's recording and transcript. Confirm notice, consent wording and what happens to guest data.
+- Calls are peer to peer through public STUN servers. Connection setup messages pass through Supabase Realtime. Confirm the data location and agreement.
+- The invite link is a bearer secret valid for 4 hours. Anyone who has it can join.

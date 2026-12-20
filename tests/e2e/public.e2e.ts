@@ -6,7 +6,7 @@ for (const path of pages) {
   test("public page loads cleanly: " + path, async ({ page }) => {
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
-    await expect(page.locator("h1, h2").first()).toBeVisible();
+    await expect(page.locator("h1:visible, h2:visible").first()).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, path + " scrolls sideways").toBeLessThanOrEqual(1);
   });

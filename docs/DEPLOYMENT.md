@@ -13,7 +13,7 @@ GitHub, Vercel (or another Next.js host), Supabase, Razorpay (live mode needs co
 
 ## 2. Production database (Supabase)
 1. Create a new project. Choose the region closest to your users (for India, Mumbai if offered). Save the database password.
-2. In the SQL Editor, run the migration files from supabase/migrations in this order, one at a time, waiting for Success each time: 0001_foundation, 0002_auth_onboarding, 0003_ideas_interview, 0004_analysis, 0005_financial, 0006_tasks_milestones, 0007_toolkit, 0008_funding, 0009_billing, 0010_admin, 0011_privacy, 0012_video_interview, 0013_outreach, 0014_outreach_agent, 0015_isolation. Ignore empty stub files.
+2. In the SQL Editor, run the migration files from supabase/migrations in this order, one at a time, waiting for Success each time: 0001_foundation, 0002_auth_onboarding, 0003_ideas_interview, 0004_analysis, 0005_financial, 0006_tasks_milestones, 0007_toolkit, 0008_funding, 0009_billing, 0010_admin, 0011_privacy, 0012_video_interview, 0013_outreach, 0014_outreach_agent, 0015_isolation, 0016_service_role_grants. Ignore empty stub files.
 3. If a later step says "permission denied for table", the grants are missing. Tell your developer or support before continuing, because the app depends on them.
 4. Authentication settings: set Site URL to your real https domain. Add your domain plus /auth/callback to Redirect URLs. Remove localhost URLs from production. Turn Confirm email ON. Set up custom SMTP (for example Resend SMTP) because the built-in email is heavily rate limited.
 5. Copy the project URL, the public (anon or publishable) key and the secret (service) key. The secret key is for the server only.

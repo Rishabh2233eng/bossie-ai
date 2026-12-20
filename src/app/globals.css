@@ -63,3 +63,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* link-underline: inline links must not rely on colour alone */
+:where(p, label) a:not([class*="rounded-"]) { text-decoration: underline; text-underline-offset: 2px; }

@@ -6,7 +6,7 @@ import { sttConfigured } from "@/lib/ai/stt";
 import { answeredCount, type Answers } from "@/lib/ai/interview";
 import type { Review } from "@/lib/interview/review";
 import { AnswersPanel } from "@/components/interview/answers-panel";
-import { VideoInterview } from "@/components/interview/video-interview";
+import { CallRoom } from "@/components/call/call-room";
 import { ConversationLog, ReviewPanel, DeleteAllRecordings, type LogMessage, type VideoInfo } from "@/components/interview/conversation-log";
 import type { SearchParams } from "@/types";
 
@@ -15,7 +15,7 @@ export const maxDuration = 120;
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const { supabase, user } = await requireUser();
+  const { supabase, user, profile } = await requireUser();
   const r = await resolveIdea(supabase, typeof sp.idea === "string" ? sp.idea : null, "/dashboard/interview", "AI interview");
   if (!r.idea) return r.node;
   const idea = r.idea;
@@ -42,12 +42,12 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-bold text-primary">{idea.title}: AI interview</h1>
-        <p className="text-sm text-muted-foreground">Answer by video, by voice, or in writing. Your answers save automatically and you can resume any time.</p>
+        <p className="text-sm text-muted-foreground">Join a video call with the AI interviewer, or answer in writing. Your answers save automatically and you can resume any time.</p>
       </div>
       {vidRes.error && <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">Recordings could not be loaded. Make sure the video-interview database migration has been run.</p>}
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
-          <VideoInterview ideaId={idea.id} userId={user.id} question={lastQuestion} hasMessages={messages.length > 0}
+          <CallRoom userName={profile?.full_name ?? "You"} ideaId={idea.id} userId={user.id} question={lastQuestion} hasMessages={messages.length > 0}
             sttReady={sttConfigured()} aiReady={aiReady} consented={(consRes.count ?? 0) > 0} />
           <ConversationLog messages={messages} videos={videos} />
           <DeleteAllRecordings count={videos.filter((v) => v.hasFile).length} />

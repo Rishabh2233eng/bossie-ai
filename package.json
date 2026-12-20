@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:isolation": "node --env-file=.env.local scripts/run-isolation.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:sql": "node scripts/build-sql.mjs"
   },
   "keywords": [],
   "author": "",

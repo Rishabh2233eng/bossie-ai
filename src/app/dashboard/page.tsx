@@ -40,7 +40,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   if (!idea) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl font-bold text-primary">Welcome, {name}</h1>
+        <div className="rounded-2xl bg-linear-to-br from-primary via-hero-mid to-hero-end p-6 text-white shadow-sm"><p className="text-sm text-white/75">Your startup, at a glance</p><h1 className="text-2xl font-bold">Welcome, {name}</h1></div>
         <Card>
           <CardHeader><CardTitle>Get started</CardTitle></CardHeader>
           <CardContent className="space-y-3 text-sm">
@@ -91,7 +91,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-primary">Welcome, {name}</h1>
+        <div className="rounded-2xl bg-linear-to-br from-primary via-hero-mid to-hero-end p-6 text-white shadow-sm"><p className="text-sm text-white/75">Your startup, at a glance</p><h1 className="text-2xl font-bold">Welcome, {name}</h1></div>
         {ideas.length > 1 && (
           <p className="mt-1 text-sm text-muted-foreground">
             Showing: {idea.title}. Switch:{" "}

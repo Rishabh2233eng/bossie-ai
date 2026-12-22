@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "./brand";
+import { ThemeSwitcher } from "./theme-switcher";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -35,6 +36,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeSwitcher />
           <Button asChild variant="ghost"><Link href="/login">Log in</Link></Button>
           <Button asChild variant="accent"><Link href="/signup">Build My Startup</Link></Button>
         </div>
@@ -59,6 +61,7 @@ export function Navbar() {
               </Link>
             ))}
           </nav>
+          <div className="flex items-center justify-between py-2"><span className="text-sm text-muted-foreground">Theme</span><ThemeSwitcher /></div>
           <div className="flex gap-2 pt-2">
             <Button asChild variant="outline" className="flex-1"><Link href="/login" onClick={() => setOpen(false)}>Log in</Link></Button>
             <Button asChild variant="accent" className="flex-1"><Link href="/signup" onClick={() => setOpen(false)}>Build My Startup</Link></Button>

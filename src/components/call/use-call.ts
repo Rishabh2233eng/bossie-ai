@@ -80,7 +80,7 @@ export function useCall(o: {
 
     const onSig = async (raw: unknown) => {
       const s = parseSignal(raw);
-      if (!s || s.from === me || (s.to && s.to !== me)) return;
+      if (!s || s.from === me || ("to" in s && s.to && s.to !== me)) return;
       try {
         switch (s.t) {
           case "hello": {

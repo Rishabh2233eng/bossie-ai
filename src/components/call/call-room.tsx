@@ -58,6 +58,8 @@ export function CallRoom(p: {
   const [room, setRoom] = useState<{ token: string; id: string } | null>(null);
   const [inviteUrl, setInviteUrl] = useState("");
   const [copied, setCopied] = useState(false);
+  const [canSpeak, setCanSpeak] = useState(true);
+  useEffect(() => { setCanSpeak(speechSupported()); }, []);
 
   const streamRef = useRef<MediaStream | null>(null);
   const recRef = useRef<MediaRecorder | null>(null);
@@ -317,7 +319,7 @@ export function CallRoom(p: {
           </div>
         )}
         {!p.sttReady && <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">Speech-to-text is not set up, so you can join the call but will answer by typing.</p>}
-        {!speechSupported() && <p className="text-xs text-muted-foreground">Your browser cannot speak the questions aloud, so you will see them as text.</p>}
+        {!canSpeak && <p className="text-xs text-muted-foreground">Your browser cannot speak the questions aloud, so you will see them as text.</p>}
         {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>}
         <Button variant="accent" onClick={join} disabled={!p.aiReady}>Join call</Button>
         {!p.aiReady && <p className="text-sm text-amber-800">AI is not configured. Check the LLM_ settings in .env.local.</p>}

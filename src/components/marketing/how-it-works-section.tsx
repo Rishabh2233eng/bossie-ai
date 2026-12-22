@@ -13,7 +13,7 @@ export function HowItWorksSection() {
       <ol className="grid gap-5 md:grid-cols-4">
         {steps.map((s, i) => (
           <li key={s.title} className="relative rounded-2xl border border-border bg-background p-6">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-accent to-[#1e3a8a] text-sm font-bold text-white shadow-sm">{i + 1}</span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-accent to-hero-end text-sm font-bold text-white shadow-sm">{i + 1}</span>
             <h3 className="mt-4 font-semibold text-primary">{s.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
           </li>

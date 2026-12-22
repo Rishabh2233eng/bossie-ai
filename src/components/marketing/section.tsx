@@ -20,7 +20,7 @@ export function Section({
             {subtitle && <p className="mt-3 text-base text-muted-foreground">{subtitle}</p>}
           </div>
         )}
-        {children}
+        <div className="reveal">{children}</div>
       </div>
     </section>
   );

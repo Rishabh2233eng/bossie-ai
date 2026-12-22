@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/guards";
 import { signOutAction } from "@/app/(auth)/actions";
 import { AppShell } from "@/components/layout/app-shell";
+import { ThemeSwitcher } from "@/components/layout/theme-switcher";
 import { Button } from "@/components/ui/button";
 import { dashboardNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
@@ -16,6 +17,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <p className="truncate text-sm font-medium text-primary">{profile.full_name ?? user.email}</p>
         <p className="truncate text-xs text-muted-foreground">{user.email}</p>
       </div>
+      <ThemeSwitcher />
       <form action={signOutAction}>
         <Button variant="outline" size="sm" className="w-full" type="submit">Log out</Button>
       </form>

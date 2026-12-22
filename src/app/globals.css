@@ -66,3 +66,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 
 /* link-underline: inline links must not rely on colour alone */
 :where(p, label) a:not([class*="rounded-"]) { text-decoration: underline; text-underline-offset: 2px; }
+
+/* bg-grid: subtle grid pattern for dark hero sections */
+.bg-grid {
+  background-image: linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.text-gradient { background: linear-gradient(90deg, #7dd3fc, #93c5fd, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }

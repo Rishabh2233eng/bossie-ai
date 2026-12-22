@@ -17,7 +17,7 @@ export function ServicesSection() {
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {services.map(({ icon: Icon, title, body, hot }) => (
           <div key={title} className={cn("group relative overflow-hidden rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl",
-            hot ? "border-transparent bg-linear-to-br from-primary via-[#102a5c] to-[#1e3a8a] text-white" : "border-border bg-background")}>
+            hot ? "border-transparent bg-linear-to-br from-primary via-hero-mid to-hero-end text-white" : "border-border bg-background")}>
             <span className={cn("flex h-11 w-11 items-center justify-center rounded-xl", hot ? "bg-white/15 text-sky-200" : "bg-accent-soft text-accent")}><Icon className="h-5 w-5" /></span>
             <h3 className={cn("mt-5 text-lg font-semibold", hot ? "text-white" : "text-primary")}>{title}</h3>
             <p className={cn("mt-2 text-sm", hot ? "text-white/80" : "text-muted-foreground")}>{body}</p>

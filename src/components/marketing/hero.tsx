@@ -7,9 +7,9 @@ const chips = ["Free to start", "Built for India, in ₹", "Funding and investor
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-linear-to-br from-primary via-[#102a5c] to-[#1e3a8a] text-primary-foreground">
+    <section className="relative overflow-hidden bg-linear-to-br from-primary via-hero-mid to-hero-end text-primary-foreground">
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
-      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent/30 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute animate-blob -right-24 -top-24 h-96 w-96 rounded-full bg-accent/30 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -bottom-32 left-0 h-80 w-80 rounded-full bg-violet-400/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 py-16 md:grid-cols-2 md:py-28">
         <div className="animate-fade-up">

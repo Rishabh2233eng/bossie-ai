@@ -28,7 +28,7 @@ export function VideoTile({ stream, name, muted, camOff }: { stream: MediaStream
 
 export function AiTile({ speaking }: { speaking: boolean }) {
   return (
-    <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-primary via-[#102a5c] to-[#1e3a8a] shadow-sm">
+    <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-primary via-hero-mid to-hero-end shadow-sm">
       <div className="relative">
         {speaking && <span aria-hidden className="absolute -inset-4 animate-ping rounded-full bg-accent/40" />}
         <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white/10 text-2xl font-bold text-white ring-2 ring-white/30">AI</span>

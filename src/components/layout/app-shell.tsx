@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { BrandMark } from "./brand";
 import { NavLinks, type NavItem } from "./dashboard-nav";
+import { CommandPalette } from "./command-palette";
 
 export function AppShell({
   items, brand, badge, homeHref, userSlot, children,
@@ -64,6 +65,7 @@ export function AppShell({
         </div>
       )}
 
+      <CommandPalette items={items} />
       <main id="main" className="lg:pl-64">
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
       </main>

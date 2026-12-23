@@ -39,7 +39,7 @@ export function CommandPalette({ items }: { items: NavItem[] }) {
       </button>
       {open && (
         <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[15vh]" role="dialog" aria-modal="true" aria-label="Search pages">
-          <button type="button" aria-label="Close search" className="absolute inset-0 bg-primary/40" onClick={() => setOpen(false)} />
+          <button type="button" aria-label="Close search" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
           <div className="animate-fade-up relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-background shadow-2xl">
             <input ref={inputRef} value={q} onChange={(e) => { setQ(e.target.value); setI(0); }} onKeyDown={onInputKey} placeholder="Go to a page…"
               aria-label="Search pages" className="w-full border-b border-border bg-background px-4 py-3 text-sm outline-none" />

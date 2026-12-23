@@ -37,7 +37,7 @@ export function ConversationLog({ messages, videos }: { messages: LogMessage[]; 
               {v && (
                 <div className="mt-2 space-y-1 rounded-xl bg-white/10 p-2 text-xs">
                   <p>Recorded answer, {formatClock(v.duration)}{v.hasFile ? "" : " (recording deleted)"}</p>
-                  {v.feedback && <p className="text-white/90"><span className="font-semibold">Feedback on content:</span> {v.feedback}</p>}
+                  {v.feedback && <p className="opacity-90"><span className="font-semibold">Feedback on content:</span> {v.feedback}</p>}
                   {v.hasFile && <button type="button" disabled={pending} onClick={() => remove(v.id)} className="underline">Delete recording</button>}
                 </div>
               )}

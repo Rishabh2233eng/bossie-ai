@@ -37,7 +37,7 @@ export function NavLinks({ items, onNavigate }: { items: NavItem[]; orientation?
               aria-current={active ? "page" : undefined}
               className={cn(
                 "group flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors",
-                active ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-primary"
+                active ? "bg-linear-to-r from-accent to-hero-end text-white shadow-md shadow-accent/20" : "text-muted-foreground hover:bg-muted hover:text-primary"
               )}
             >
               <Icon className={cn("h-4 w-4 shrink-0", active ? "text-white" : "text-slate-400 group-hover:text-accent")} />

@@ -53,7 +53,7 @@ export function AppShell({
       {/* Mobile drawer */}
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <button type="button" aria-label="Close menu" className="absolute inset-0 bg-primary/40" onClick={() => setOpen(false)} />
+          <button type="button" aria-label="Close menu" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
           <div className="animate-fade-up absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col bg-background shadow-2xl">
             <div className="flex h-14 items-center justify-between border-b border-border px-4">
               <BrandMark name={brand} href={homeHref} />

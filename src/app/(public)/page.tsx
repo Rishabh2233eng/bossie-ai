@@ -5,8 +5,8 @@ import { ServicesSection } from "@/components/marketing/services-section";
 import { ShowcaseSection } from "@/components/marketing/showcase-section";
 import { DayPlanSection } from "@/components/marketing/day-plan-section";
 import { ReadinessCheck } from "@/components/marketing/readiness-check";
-import { HowItWorksSection } from "@/components/marketing/how-it-works-section";
-import { InterviewPreview, IntelligencePreview } from "@/components/marketing/previews";
+import { CompareSection } from "@/components/marketing/compare-section";
+import { IntelligencePreview } from "@/components/marketing/previews";
 import { PricingSection } from "@/components/marketing/pricing-section";
 import { FaqSection } from "@/components/marketing/faq-section";
 import { CtaSection } from "@/components/marketing/cta-section";
@@ -19,11 +19,10 @@ export default function HomePage() {
       <ServicesSection />
       <ShowcaseSection />
       <DayPlanSection />
-      <Section id="check" eyebrow="Try it now" title="How ready is your idea?" subtitle="Six quick questions, no sign-up needed.">
+      <Section id="check" eyebrow="Free readiness check" title="How ready is your startup idea?" subtitle="Twelve quick questions across four areas. Your answers stay in your browser.">
         <ReadinessCheck />
       </Section>
-      <HowItWorksSection />
-      <InterviewPreview />
+      <CompareSection />
       <IntelligencePreview />
       <PricingSection />
       <FaqSection />

@@ -11,7 +11,7 @@ const points = [
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <aside className="relative hidden overflow-hidden bg-linear-to-br from-primary via-hero-mid to-hero-end p-12 text-primary-foreground lg:flex lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden bg-linear-to-br from-hero-start via-hero-mid to-hero-end p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div aria-hidden className="pointer-events-none absolute -right-20 top-1/3 h-80 w-80 rounded-full bg-accent/30 blur-3xl" />
         <BrandMark name={siteConfig.name} light />
         <div className="relative max-w-md">

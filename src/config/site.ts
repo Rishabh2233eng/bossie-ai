@@ -8,6 +8,7 @@ export const siteConfig = {
   currency: "INR",
   nav: [
     { href: "/features", label: "Features" },
+    { href: "/readiness", label: "Readiness check" },
     { href: "/how-it-works", label: "How it works" },
     { href: "/pricing", label: "Pricing" },
     { href: "/about", label: "About" },

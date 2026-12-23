@@ -27,7 +27,7 @@ export function ShowcaseSection() {
           <p className="text-sm font-semibold text-primary">12-slide pitch deck</p>
           <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4">
             {slides.map((s, i) => (
-              <div key={s} className="aspect-video rounded-lg bg-linear-to-br from-primary to-hero-end p-2 text-[10px] font-medium leading-tight text-white transition-transform hover:-translate-y-0.5">
+              <div key={s} className="aspect-video rounded-lg bg-linear-to-br from-hero-start to-hero-end p-2 text-[10px] font-medium leading-tight text-white transition-transform hover:-translate-y-0.5">
                 <span className="opacity-90">{i + 1}</span><br />{s}
               </div>
             ))}

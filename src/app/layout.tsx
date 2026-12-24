@@ -9,9 +9,9 @@ export const metadata: Metadata = {
   title: { default: siteConfig.name, template: "%s | " + siteConfig.name },
   description: siteConfig.description,
 };
-export const viewport: Viewport = { themeColor: "#060a16", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
-const themeScript = "try{var t=localStorage.getItem('theme');if(t==='daylight'||t==='aurora')document.documentElement.dataset.theme=t}catch(e){}";
+const themeScript = "try{var t=localStorage.getItem('theme');if(t==='ocean'||t==='emerald')document.documentElement.dataset.theme=t}catch(e){}";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

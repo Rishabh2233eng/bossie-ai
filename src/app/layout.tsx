@@ -6,6 +6,8 @@ import { siteConfig } from "@/config/site";
 const font = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  openGraph: { siteName: siteConfig.name, type: "website" },
   title: { default: siteConfig.name, template: "%s | " + siteConfig.name },
   description: siteConfig.description,
 };

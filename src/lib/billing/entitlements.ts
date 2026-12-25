@@ -9,6 +9,7 @@ export const FEATURE_LABELS: Record<string, string> = {
   financial_planning: "Financial planning",
   funding: "Funding discovery",
   outreach: "Investor outreach",
+  copilot: "The founder copilot",
 };
 
 export type Entitlements = {

@@ -61,3 +61,6 @@ Sign up on the live site, verify the email, then in the Supabase SQL Editor run:
 - Replies to investor outreach are logged by hand. Delivery of emails is not tracked.
 - Rate limits trust the IP header your host sets.
 - Data retention periods are placeholders for legal review.
+
+## Daily reminder job
+Set CRON_SECRET (a long random string) and optionally NOTIFY_FROM_EMAIL in the host settings. vercel.json schedules /api/cron/daily once a day; the host sends the secret as a Bearer token. Check your plan's cron limits. Test first with ?dry=1. Run migration 0018.

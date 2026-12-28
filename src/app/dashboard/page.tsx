@@ -10,6 +10,7 @@ import { EMPTY_INPUTS, project, type Inputs } from "@/lib/finance/calculations";
 import { computeMilestones, completionPercent, recommendNext, sortTasks } from "@/lib/dashboard/progress";
 import { formatDue, isOverdue, todayIST } from "@/lib/dates";
 import { formatINR, cn } from "@/lib/utils";
+import { TodayPanel } from "@/components/dashboard/today-panel";
 import type { SearchParams } from "@/types";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -101,6 +102,8 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
           </p>
         )}
       </div>
+
+      <TodayPanel title={next.title} body={next.body} href={next.path + q} cta={next.cta} overdue={overdue} dueToday={pending.filter((t) => t.due_date === today).length} percent={percent} />
 
       {tkRes.error && (
         <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">

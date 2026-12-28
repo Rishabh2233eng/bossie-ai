@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { PwaRegister } from "@/components/pwa/register";
 import { siteConfig } from "@/config/site";
 
 const font = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen antialiased">
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        <PwaRegister />
       </body>
     </html>
   );

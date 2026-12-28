@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pptxgenjs", "pdf-lib"],
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [{ source: "/:path*", headers: securityHeaders }, { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] }];
   },
 };
 

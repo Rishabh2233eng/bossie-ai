@@ -21,7 +21,7 @@
 }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { background: var(--page); color: var(--foreground); font-family: var(--font-jakarta), ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.55; }
+body { background: var(--page); color: var(--foreground); font-family: var(--font-jakarta), var(--font-deva), ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.55; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(50rem 30rem at 90% -10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%), radial-gradient(40rem 28rem at -10% 30%, color-mix(in srgb, var(--hero-end) 8%, transparent), transparent 60%); }
 h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }

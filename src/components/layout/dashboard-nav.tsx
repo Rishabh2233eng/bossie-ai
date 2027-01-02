@@ -7,6 +7,8 @@ import {
   Calculator, ListChecks, Landmark, Folder, ShieldCheck, Settings, CreditCard, Users, Activity, Bug, Wrench,
   type LucideIcon,
 } from "lucide-react";
+import { useT } from "@/components/i18n/provider";
+import { navKey } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -20,6 +22,7 @@ export type NavItem = { href: string; label: string; icon?: string; group?: stri
 
 export function NavLinks({ items, onNavigate }: { items: NavItem[]; orientation?: string; onNavigate?: () => void }) {
   const pathname = usePathname();
+  const { t } = useT();
   let lastGroup = "";
   return (
     <nav aria-label="Main" className="space-y-0.5">
@@ -28,9 +31,10 @@ export function NavLinks({ items, onNavigate }: { items: NavItem[]; orientation?
         const Icon = (i.icon && ICONS[i.icon]) || FileText;
         const showGroup = Boolean(i.group) && i.group !== lastGroup;
         lastGroup = i.group ?? lastGroup;
+        const translate = i.href.startsWith("/dashboard");
         return (
           <div key={i.href}>
-            {showGroup && <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{i.group}</p>}
+            {showGroup && <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{translate ? t("group_" + (i.group ?? "").toLowerCase(), undefined, i.group) : i.group}</p>}
             <Link
               href={i.href}
               onClick={onNavigate}
@@ -41,7 +45,7 @@ export function NavLinks({ items, onNavigate }: { items: NavItem[]; orientation?
               )}
             >
               <Icon className={cn("h-4 w-4 shrink-0", active ? "text-white" : "text-slate-400 group-hover:text-accent")} />
-              <span className="truncate">{i.label}</span>
+              <span className="truncate">{translate ? t(navKey(i.label), undefined, i.label) : i.label}</span>
             </Link>
           </div>
         );

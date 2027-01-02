@@ -49,3 +49,7 @@ This software has privacy and security features. Having features is not the same
 - Guests (not account holders) have their video and audio streamed to the host, and their voice is included in the host's recording and transcript. Confirm notice, consent wording and what happens to guest data.
 - Calls are peer to peer through public STUN servers. Connection setup messages pass through Supabase Realtime. Confirm the data location and agreement.
 - The invite link is a bearer secret valid for 4 hours. Anyone who has it can join.
+
+## Language cookie and Hindi text
+- A cookie named lang stores the language choice for a year. Confirm notice wording for it.
+- Hindi text was AI-drafted. Have a native speaker and your lawyer review all Hindi wording, especially disclaimers, before launch.
